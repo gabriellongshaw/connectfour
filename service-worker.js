@@ -1,4 +1,4 @@
-const CACHE = 'connect-four-v12';
+const CACHE = 'connect-four-v13';
 
 const STATIC = [
   '/',
