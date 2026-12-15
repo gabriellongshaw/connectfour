@@ -1,4 +1,4 @@
-const CACHE = 'connect-four-v13';
+const CACHE = 'connect-four-v14';
 
 const STATIC = [
   '/',
@@ -22,7 +22,10 @@ const STATIC = [
   '/assets/css/variables.css',
   '/assets/css/fonts.css',
   '/assets/css/main.css',
+  '/assets/css/platform-animations.css',
   '/assets/css/animations.css',
+  '/assets/css/components/account.css',
+  '/assets/css/components/account-corner.css',
   '/assets/css/responsive.css',
   '/assets/css/components/screens.css',
   '/assets/css/components/buttons.css',
@@ -35,6 +38,10 @@ const STATIC = [
   '/assets/js/core/firebase.js',
   '/assets/js/core/icons.js',
   '/assets/js/core/theme.js',
+  '/assets/js/core/motion.js',
+  '/assets/js/core/cloud.js',
+  '/assets/js/site/auth.js',
+  '/assets/js/site/account.js',
   '/assets/js/core/utils.js',
   '/assets/js/core/transition.js',
   '/assets/js/components/backButton.js',
