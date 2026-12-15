@@ -1,0 +1,8 @@
+{
+  "kind": "site",
+  "bundle": "boardgame",
+  "id": "connectfour",
+  "name": "Connect Four",
+  "source": "https://github.com/gabriellongshaw/arcade-platform.git",
+  "ref": "latest"
+}

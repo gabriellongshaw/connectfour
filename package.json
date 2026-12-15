@@ -1,0 +1,15 @@
+{
+  "name": "connectfour",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "prestart": "node scripts/platform.mjs --if-missing",
+    "start": "node scripts/platform/serve.mjs",
+    "pretest": "node scripts/platform.mjs --if-missing",
+    "test": "node scripts/platform/check.mjs",
+    "build": "node scripts/platform.mjs --deploy && node scripts/platform/check.mjs",
+    "platform": "node scripts/platform.mjs",
+    "release": "node scripts/platform/release.mjs"
+  }
+}
