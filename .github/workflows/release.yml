@@ -37,6 +37,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Fetch the platform
+        run: node scripts/platform.mjs --deploy
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -44,10 +46,10 @@ jobs:
           MODE: ${{ inputs.mode }}
         run: |
           case "$MODE" in
-            backfill) node scripts/release.mjs --backfill ;;
-            refresh) node scripts/release.mjs --backfill --refresh ;;
-            dry-run) node scripts/release.mjs --dry ;;
-            *) node scripts/release.mjs ;;
+            backfill) node scripts/platform/release.mjs --backfill ;;
+            refresh) node scripts/platform/release.mjs --backfill --refresh ;;
+            dry-run) node scripts/platform/release.mjs --dry ;;
+            *) node scripts/platform/release.mjs ;;
           esac
       - name: Publish version
         if: inputs.mode == '' || inputs.mode == 'release'

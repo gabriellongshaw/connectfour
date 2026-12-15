@@ -1,0 +1,7 @@
+{
+  "id": "connectfour",
+  "name": "Connect Four",
+  "repo": "gabriellongshaw/connectfour",
+  "tagPrefix": "v",
+  "versionFile": "version.json"
+}
