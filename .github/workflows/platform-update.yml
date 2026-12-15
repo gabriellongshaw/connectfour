@@ -1,0 +1,33 @@
+name: Update platform
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * 1'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/platform.mjs --latest
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Already up to date."; exit 0; fi
+          VERSION=$(node -p "require('./platform.lock.json').platform.version")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "platform-$VERSION"
+          git add -A
+          git commit -m "chore(platform): update to $VERSION [skip release]"
+          git push --force origin "platform-$VERSION"
+          gh pr create --title "chore(platform): update to $VERSION" --body "Syncs the shared platform to $VERSION. Review the diff, then merge." || true
